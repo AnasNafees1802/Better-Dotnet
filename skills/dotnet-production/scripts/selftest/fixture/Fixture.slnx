@@ -1,0 +1,1 @@
+<Solution><Project Path="App/App.csproj" /><Project Path="Lib/Lib.csproj" /><Project Path="Data/Data.csproj" /><Project Path="Sub/Inner/Inner.csproj" /></Solution>

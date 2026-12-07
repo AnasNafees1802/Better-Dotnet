@@ -1,0 +1,35 @@
+# + RULE fileprefix   : must fire at least once in that file
+# - RULE fileprefix   : must not fire in that file
+# ! text              : text must not appear anywhere in the JSON report (secret leak)
+# = RULE count        : exact number of findings for the rule (whole repo)
++ PRJ001 App/App.csproj
+- PRJ008 App/App.csproj|Microsoft.EntityFrameworkCore
++ PRJ008 App/App.csproj|Microsoft.AspNetCore.Authentication.JwtBearer
++ PRJ011 Lib/Lib.csproj
++ PRJ004 App/App.csproj
++ PRJ005 App.Tests/App.Tests.csproj
++ REP010 App.Tests/App.Tests.csproj
++ DAT005 App/GuardBad.cs
++ DAT005 App/GuardOr.cs
+- DAT005 App/GuardOk.cs
++ SEC010 App/Secrets.cs
+= SEC010 1
++ DAT009 App/AsyncData.cs
+= DAT009 1
+- SEC015 App/Cors.cs
++ SEC015 App/CorsBad.cs
++ SEC013 App/Misc.cs
+= DAT001 1
++ ASY007 App/Misc.cs
++ CFG001 App/appsettings.json
++ CFG002 App/appsettings.json
+! perSecretValue
+! cdefghijkl
+! d#Pa55word
++ DAT005 App/GuardAndElse.cs
+- DAT005 App/GuardEq.cs
++ PRJ011 Data/Data.csproj
+- PRJ003 Sub/Inner/Inner.csproj
+- PRJ002 Sub/Inner/Inner.csproj
++ PRJ003 App/App.csproj
++ PRJ001 Sub/Inner/Inner.csproj

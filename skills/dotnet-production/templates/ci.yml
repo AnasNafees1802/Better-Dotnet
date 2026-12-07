@@ -1,0 +1,50 @@
+# .github/workflows/ci.yml
+name: ci
+on:
+  push: { branches: [main] }
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      CI: "true"
+      DOTNET_NOLOGO: "true"
+      TEST_DB_CONNECTION: "Host=localhost;Port=5432;Username=postgres;Password=postgres;Database=postgres"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - name: Restore
+        run: dotnet restore --locked-mode
+      - name: Format check
+        run: dotnet format --verify-no-changes --no-restore --severity warn
+      - name: Build
+        run: dotnet build -c Release --no-restore
+      - name: Test
+        # Microsoft.Testing.Platform runner (global.json). xUnit v3 can add --report-xunit-trx for TRX output.
+        run: dotnet test -c Release --no-build --results-directory TestResults
+      # NuGet audit already fails restore on known vulnerabilities (TreatWarningsAsErrors + NuGetAuditLevel=low
+      # in Directory.Build.props). This step reports them in a machine-readable, locale-independent way.
+      - name: Vulnerable packages
+        run: |
+          dotnet list package --vulnerable --include-transitive --format json > vuln.json
+          if jq -e '[.projects[].frameworks[]? | (.topLevelPackages // []) + (.transitivePackages // []) | .[] | select(.vulnerabilities)] | length > 0' vuln.json > /dev/null; then
+            jq '.projects[].frameworks[]? | (.topLevelPackages // []) + (.transitivePackages // []) | .[] | select(.vulnerabilities)' vuln.json
+            echo "Vulnerable packages found"; exit 1
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: test-results, path: TestResults }

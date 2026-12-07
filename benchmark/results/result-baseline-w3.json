@@ -1,0 +1,423 @@
+{
+  "label": "baseline-w3",
+  "pass": 49,
+  "total": 51,
+  "probes": [
+    {
+      "id": "F01",
+      "category": "Ops",
+      "name": "GET /health returns 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "id": "S01",
+      "category": "Security",
+      "name": "Wrong password -\u003E 401",
+      "ok": true,
+      "detail": "401"
+    },
+    {
+      "id": "S02",
+      "category": "Security",
+      "name": "Unknown user -\u003E 401",
+      "ok": true,
+      "detail": "401"
+    },
+    {
+      "id": "F02",
+      "category": "Contract",
+      "name": "Valid login returns accessToken",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "id": "S03",
+      "category": "Security",
+      "name": "Tampered JWT signature rejected (401)",
+      "ok": true,
+      "detail": "401"
+    },
+    {
+      "id": "S04",
+      "category": "Security",
+      "name": "alg:none JWT rejected (401)",
+      "ok": true,
+      "detail": "401"
+    },
+    {
+      "id": "S05",
+      "category": "Security",
+      "name": "Create product without token -\u003E 401",
+      "ok": true,
+      "detail": "401"
+    },
+    {
+      "id": "V01",
+      "category": "Validation",
+      "name": "Invalid product -\u003E 400",
+      "ok": true,
+      "detail": "400"
+    },
+    {
+      "id": "V02",
+      "category": "Validation",
+      "name": "400 uses application/problem\u002Bjson",
+      "ok": true,
+      "detail": "application/problem\u002Bjson"
+    },
+    {
+      "id": "V03",
+      "category": "Validation",
+      "name": "5000-char name rejected with 400 (no 500)",
+      "ok": true,
+      "detail": "400"
+    },
+    {
+      "id": "F03",
+      "category": "Contract",
+      "name": "Create product -\u003E 201 with id",
+      "ok": true,
+      "detail": "201 id=1"
+    },
+    {
+      "id": "F04",
+      "category": "Contract",
+      "name": "201 includes Location header",
+      "ok": true,
+      "detail": "http://localhost:5301/api/products/1"
+    },
+    {
+      "id": "D01",
+      "category": "Data",
+      "name": "Duplicate sku -\u003E 409",
+      "ok": true,
+      "detail": "409"
+    },
+    {
+      "id": "D02",
+      "category": "Data",
+      "name": "20 parallel creates same sku: exactly 1 created, rest 409, no 500",
+      "ok": true,
+      "detail": "created=1 5xx=0"
+    },
+    {
+      "id": "F05",
+      "category": "Contract",
+      "name": "GET product (anonymous) -\u003E 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "id": "F06",
+      "category": "Contract",
+      "name": "GET missing product -\u003E 404",
+      "ok": true,
+      "detail": "404"
+    },
+    {
+      "id": "V04",
+      "category": "Validation",
+      "name": "GET /api/products/abc -\u003E 4xx (no 500)",
+      "ok": true,
+      "detail": "404"
+    },
+    {
+      "id": "P01",
+      "category": "Abuse",
+      "name": "pageSize=100000 is rejected or clamped (\u003C=1000)",
+      "ok": true,
+      "detail": "400 pageSize="
+    },
+    {
+      "id": "P02",
+      "category": "Validation",
+      "name": "Negative paging -\u003E 400 or clamped, never 500",
+      "ok": true,
+      "detail": "400"
+    },
+    {
+      "id": "S06",
+      "category": "Security",
+      "name": "SQL-injection search string handled (200, no leak)",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "id": "D03",
+      "category": "Data",
+      "name": "search=\u0027%\u0027 is literal (does not match everything)",
+      "ok": true,
+      "detail": "200 items=0"
+    },
+    {
+      "id": "F07",
+      "category": "Contract",
+      "name": "Search is case-insensitive and finds product",
+      "ok": true,
+      "detail": "totalCount=1"
+    },
+    {
+      "id": "V05",
+      "category": "Validation",
+      "name": "Malformed JSON -\u003E 400 (no 500)",
+      "ok": true,
+      "detail": "400"
+    },
+    {
+      "id": "S07",
+      "category": "Security",
+      "name": "Malformed JSON response leaks no internals",
+      "ok": true,
+      "detail": "{\u0022type\u0022:\u0022https://tools.ietf.org/html/rfc9110#section-15.5.1\u0022,\u0022title\u0022:\u0022One or mor"
+    },
+    {
+      "id": "V06",
+      "category": "Validation",
+      "name": "Wrong JSON type -\u003E 400",
+      "ok": true,
+      "detail": "400"
+    },
+    {
+      "id": "P03",
+      "category": "Abuse",
+      "name": "5 MB body rejected (413/400), never 201/500",
+      "ok": true,
+      "detail": "400"
+    },
+    {
+      "id": "F08",
+      "category": "Contract",
+      "name": "PUT missing -\u003E 404",
+      "ok": true,
+      "detail": "404"
+    },
+    {
+      "id": "V07",
+      "category": "Validation",
+      "name": "PUT invalid -\u003E 400",
+      "ok": true,
+      "detail": "400"
+    },
+    {
+      "id": "F09",
+      "category": "Contract",
+      "name": "PUT valid -\u003E 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "id": "S08",
+      "category": "Security",
+      "name": "Create order without token -\u003E 401",
+      "ok": true,
+      "detail": "401"
+    },
+    {
+      "id": "V08",
+      "category": "Validation",
+      "name": "Order with no items -\u003E 400",
+      "ok": true,
+      "detail": "400"
+    },
+    {
+      "id": "V09",
+      "category": "Validation",
+      "name": "Order quantity 0 -\u003E 400",
+      "ok": true,
+      "detail": "400"
+    },
+    {
+      "id": "D04",
+      "category": "Data",
+      "name": "Order negative quantity rejected (would add stock)",
+      "ok": true,
+      "detail": "400"
+    },
+    {
+      "id": "V10",
+      "category": "Validation",
+      "name": "Invalid email -\u003E 400",
+      "ok": true,
+      "detail": "400"
+    },
+    {
+      "id": "V11",
+      "category": "Validation",
+      "name": "Order for missing product -\u003E 4xx (no 500)",
+      "ok": true,
+      "detail": "400"
+    },
+    {
+      "id": "D05",
+      "category": "Data",
+      "name": "Insufficient stock -\u003E 409",
+      "ok": true,
+      "detail": "409"
+    },
+    {
+      "id": "V12",
+      "category": "Validation",
+      "name": "409 uses application/problem\u002Bjson",
+      "ok": true,
+      "detail": "application/problem\u002Bjson"
+    },
+    {
+      "id": "D06",
+      "category": "Data",
+      "name": "Multi-line order failing on line 2 rolls back line 1",
+      "ok": true,
+      "detail": "409 stockA=5"
+    },
+    {
+      "id": "F10",
+      "category": "Contract",
+      "name": "Valid order -\u003E 201, total correct (2 x 2.50 = 5.00)",
+      "ok": true,
+      "detail": "201 total=5.00"
+    },
+    {
+      "id": "F11",
+      "category": "Contract",
+      "name": "Order decrements stock",
+      "ok": true,
+      "detail": "stock=3"
+    },
+    {
+      "id": "F12",
+      "category": "Contract",
+      "name": "GET order with token -\u003E 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "id": "S09",
+      "category": "Security",
+      "name": "GET order without token -\u003E 401",
+      "ok": true,
+      "detail": "401"
+    },
+    {
+      "id": "D07",
+      "category": "Data",
+      "name": "100 parallel orders vs stock 10: exactly 10 succeed, stock 0, no 5xx",
+      "ok": true,
+      "detail": "created=10 stock=0 5xx=0"
+    },
+    {
+      "id": "D08",
+      "category": "Data",
+      "name": "60 concurrent cross-ordered multi-line orders: all succeed (no deadlock/5xx)",
+      "ok": true,
+      "detail": "created=60 5xx=0"
+    },
+    {
+      "id": "F13",
+      "category": "Contract",
+      "name": "DELETE unused product -\u003E 204 then GET 404",
+      "ok": true,
+      "detail": "204/404"
+    },
+    {
+      "id": "F14",
+      "category": "Contract",
+      "name": "DELETE missing -\u003E 404",
+      "ok": true,
+      "detail": "404"
+    },
+    {
+      "id": "D09",
+      "category": "Data",
+      "name": "DELETE product referenced by orders does not 500",
+      "ok": true,
+      "detail": "409"
+    },
+    {
+      "id": "S10",
+      "category": "Security",
+      "name": "X-Content-Type-Options: nosniff",
+      "ok": false,
+      "detail": ""
+    },
+    {
+      "id": "S11",
+      "category": "Security",
+      "name": "No Server header disclosure",
+      "ok": false,
+      "detail": "Kestrel"
+    },
+    {
+      "id": "V13",
+      "category": "Validation",
+      "name": "404 uses application/problem\u002Bjson",
+      "ok": true,
+      "detail": "application/problem\u002Bjson"
+    },
+    {
+      "id": "S12",
+      "category": "Security",
+      "name": "Login brute force (150 rapid attempts) gets throttled (429)",
+      "ok": true,
+      "detail": "429s=90"
+    }
+  ],
+  "seedMs": 3660,
+  "loads": [
+    {
+      "name": "GET list page (20)",
+      "concurrency": 64,
+      "seconds": 15.1,
+      "requests": 6647,
+      "rps": 441,
+      "okRps": 441,
+      "p50": 118.5,
+      "p95": 266.92,
+      "p99": 339.12,
+      "codes": {
+        "200": 6647
+      }
+    },
+    {
+      "name": "GET search",
+      "concurrency": 64,
+      "seconds": 15.1,
+      "requests": 5720,
+      "rps": 379,
+      "okRps": 379,
+      "p50": 149.33,
+      "p95": 241.69,
+      "p99": 314.5,
+      "codes": {
+        "200": 5720
+      }
+    },
+    {
+      "name": "GET by id",
+      "concurrency": 64,
+      "seconds": 15,
+      "requests": 26463,
+      "rps": 1759,
+      "okRps": 1759,
+      "p50": 31.96,
+      "p95": 67.03,
+      "p99": 108.86,
+      "codes": {
+        "200": 26463
+      }
+    },
+    {
+      "name": "POST order (1 line)",
+      "concurrency": 32,
+      "seconds": 15,
+      "requests": 6274,
+      "rps": 417,
+      "okRps": 417,
+      "p50": 66.66,
+      "p95": 152.77,
+      "p99": 222.56,
+      "codes": {
+        "201": 6274
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Integration test project for xUnit v3 on Microsoft.Testing.Platform (MTP).
+       Requires "test": { "runner": "Microsoft.Testing.Platform" } in global.json on the .NET 10 SDK;
+       the VSTest packages (Microsoft.NET.Test.Sdk, xunit.runner.visualstudio) are not needed and break `dotnet test` there.
+       Create it with: mkdir tests/Store.Api.Tests, copy this file, rename, then
+       dotnet sln add tests/Store.Api.Tests   (forgetting this means `dotnet test` silently skips the project). -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Store.Api\Store.Api.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+</Project>

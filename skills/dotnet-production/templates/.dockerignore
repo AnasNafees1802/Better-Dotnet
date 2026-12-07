@@ -1,0 +1,17 @@
+**/bin/
+**/obj/
+**/.vs/
+**/.vscode/
+**/.idea/
+**/*.user
+**/node_modules/
+**/TestResults/
+.git/
+.github/
+**/appsettings.Development.json
+**/secrets.json
+**/.env
+**/*.pfx
+**/*.key
+Dockerfile*
+docker-compose*
